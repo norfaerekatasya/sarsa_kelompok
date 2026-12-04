@@ -487,3 +487,11 @@
   body .deck .feature-list { gap:7px !important; }
   body .deck .feature-list article { padding:9px 12px !important; }
 }
+
+
+/* Pengecilan menyeluruh konten slide 2–8 agar tidak terasa terlalu zoom */
+@media (min-width:901px) {
+  .slide:not(.cover) > :not(.slide-foot):not(.closing-sticker) {
+    zoom:.84;
+  }
+}
