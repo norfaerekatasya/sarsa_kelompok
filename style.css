@@ -194,3 +194,33 @@
  .dots{gap:6px}
  .dots button{width:8px;height:8px}
 }
+
+
+/* Revisi tampilan: lebih besar, rapat, cerah, dan nyaman dipresentasikan */
+@media (min-width:901px){
+ .cover{grid-template-columns:1.12fr .88fr!important;column-gap:1vw!important;padding:2vh 4.5vw 8vh!important}
+ .cover-copy{max-width:900px!important;transform:translateY(-1vh)}
+ .cover-copy .eyebrow{font-size:1.2rem!important;padding:12px 22px!important}
+ .cover h1{font-size:clamp(7.5rem,13vw,13rem)!important;line-height:.78!important;margin:25px 0 34px!important;letter-spacing:-.07em!important}
+ .cover h1 em{font-size:1.08em!important}
+ .cover-copy p{font-size:clamp(1.65rem,2.2vw,2.25rem)!important;max-width:760px!important;line-height:1.42!important}
+ .presented{font-size:1.5rem!important;margin-top:30px!important;padding:16px 22px!important}
+ .cover-art{min-height:620px!important;transform:scale(1.12)!important;margin-left:-2vw}
+ .cover-grid{width:min(100%,650px)!important;gap:16px!important;padding:24px!important}
+ .cover-grid span{font-size:clamp(2.4rem,3vw,3.4rem)!important}
+ .robot{font-size:4.5rem!important;padding:20px 28px!important;right:-2%!important}
+ .robot small{font-size:1.15rem!important}
+ .spark{font-size:5.5rem!important}
+ .deck-controls{gap:22px!important;padding:13px 23px!important;bottom:22px!important}
+ .deck-controls button{width:68px!important;height:68px!important;font-size:2.5rem!important}
+ .deck-controls #slideCounter{font-size:1.15rem!important;min-width:62px!important}
+ .dots{gap:11px!important}.dots button{width:14px!important;height:14px!important}
+}
+@media (max-width:900px){
+ .cover{gap:0!important;padding:3vh 6vw 13vh!important}
+ .cover-copy .eyebrow{font-size:.85rem!important;padding:7px 12px!important}
+ .cover h1{font-size:clamp(4.5rem,17vw,7rem)!important}
+ .cover-art{min-height:220px!important}
+ .deck-controls{gap:10px!important;padding:8px 12px!important}
+ .deck-controls button{width:52px!important;height:52px!important;font-size:1.9rem!important}
+}
