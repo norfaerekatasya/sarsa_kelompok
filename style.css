@@ -330,3 +330,50 @@
   .pseudo-panel pre { font-size:1rem; line-height:1.42; }
   .definition p,.feature-list p,.rule-card ul,.manual-card p { font-size:1.05rem; }
 }
+
+
+/* Penyeimbang ukuran sampul dan navigasi agar tidak memenuhi layar */
+@media (min-width:901px) {
+  body .deck .slide.cover { padding:4vh 5vw 8vh !important; }
+  body .deck .slide.cover .cover-copy { max-width:760px !important; }
+  body .deck .slide.cover .cover-copy .eyebrow {
+    font-size:1rem !important; padding:9px 17px !important;
+  }
+  body .deck .slide.cover .cover-copy h1 {
+    font-size:clamp(5rem,8vw,8.5rem) !important;
+    line-height:.86 !important; margin:20px 0 22px !important;
+    letter-spacing:-.065em !important;
+  }
+  body .deck .slide.cover .cover-copy p {
+    font-size:clamp(1.1rem,1.45vw,1.45rem) !important;
+    line-height:1.5 !important; max-width:560px !important;
+  }
+  body .deck .slide.cover .presented {
+    font-size:1.1rem !important; padding:10px 16px !important;
+    margin-top:18px !important;
+  }
+  body .deck .slide.cover .cover-art {
+    min-height:420px !important; transform:scale(.94) !important;
+    transform-origin:center center !important; margin-left:0 !important;
+  }
+  body .deck .slide.cover .cover-grid {
+    width:min(88%,500px) !important; padding:17px !important; gap:10px !important;
+    border-width:3px !important; box-shadow:6px 7px 0 var(--ink) !important;
+  }
+  body .deck .slide.cover .cover-grid span {
+    font-size:clamp(1.7rem,2.2vw,2.3rem) !important;
+  }
+  body .deck .slide.cover .robot {
+    font-size:3rem !important; padding:13px 18px !important;
+  }
+  body .deck .slide.cover .robot small { font-size:.85rem !important; }
+  body .deck .slide.cover .spark { font-size:3.8rem !important; }
+  body .deck-controls { padding:8px 14px !important; gap:13px !important; bottom:14px !important; }
+  body .deck-controls button {
+    width:52px !important; height:52px !important; font-size:1.8rem !important;
+  }
+  body .deck-controls #slideCounter { font-size:.9rem !important; min-width:46px !important; }
+  body .deck-controls .dots button { width:10px !important; height:10px !important; }
+  body .deck-controls .dots { gap:7px !important; }
+  .keyboard-hint { font-size:.72rem !important; bottom:23px !important; }
+}
