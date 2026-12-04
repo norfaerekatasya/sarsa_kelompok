@@ -1,143 +1,92 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Media pembelajaran interaktif algoritma SARSA dengan simulasi robot Grid World.">
-  <title>SARSA — Interactive Learning</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Presentasi interaktif SARSA dan Reinforcement Learning — Kelompok 9">
+<title>SARSA — Group 9 Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#home"><span class="brand-mark">S</span><span>SARSA<span class="brand-dot">.</span></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi">☰</button>
-    <nav id="mainNav">
-      <a href="#overview">Overview</a>
-      <a href="#concept">Concept</a>
-      <a href="#formula">Formula</a>
-      <a href="#simulation">Simulation</a>
-      <a href="#quiz">Quiz</a>
-    </nav>
-  </header>
+<header class="topbar">
+  <a class="brand" href="#slide-1"><span class="brand-mark">S</span><span>SARSA<span class="brand-dot">.</span></span></a>
+  <div class="top-meta">GROUP 9 <span>·</span> REINFORCEMENT LEARNING</div>
+  <div class="top-counter" id="topCounter">01 / 09</div>
+</header>
+<main class="deck" id="deck">
+<section class="slide cover active" id="slide-1" aria-label="Slide 1: Cover">
+ <div class="cover-copy"><span class="eyebrow">GROUP 9 PRESENTATION</span><h1>Let’s learn<br><em>SARSA!</em></h1><p>How an agent learns to make decisions through actions, rewards, and experience.</p><div class="presented">STATE · ACTION · REWARD · STATE · ACTION</div></div>
+ <div class="cover-art"><div class="spark sp1">✦</div><div class="spark sp2">✧</div><div class="cover-grid"><span class="start">S</span><span>·</span><span>·</span><span>·</span><span>·</span><span class="wall">X</span><span>·</span><span class="wall">X</span><span>·</span><span>·</span><span>·</span><span class="wall">X</span><span>·</span><span>·</span><span>·</span><span class="goal">G</span></div><div class="robot">🤖<small>Find the goal!</small></div></div>
+ <div class="slide-foot">01 — INTRODUCTION</div>
+</section>
+<section class="slide" id="slide-2" aria-label="Slide 2: Introduction to Reinforcement Learning">
+ <div class="slide-head"><span class="eyebrow">01 — THE BIG IDEA</span><h2>Introduction to <em>Reinforcement Learning</em></h2><p>Learning by interacting with an environment and receiving feedback.</p></div>
+ <div class="rl-layout"><div class="rl-illustration"><div class="loop-node agent-node">🤖<b>AGENT</b></div><div class="loop-arrow">ACTION →</div><div class="loop-node env-node">🌍<b>ENVIRONMENT</b></div><div class="loop-arrow return">← REWARD + STATE</div><div class="loop-caption">The agent learns from trial and error.</div></div>
+ <div class="rl-copy"><div class="definition"><b>Reinforcement Learning (RL)</b><p>A machine learning approach in which an agent learns what to do by interacting with an environment to maximize cumulative reward.</p></div><div class="reward-pair"><div class="reward good"><strong>+ Reward</strong><span>Encourages useful actions.</span></div><div class="reward bad"><strong>− Punishment</strong><span>Discourages unwanted actions.</span></div></div><div class="components"><div><b>Agent</b><span>Who learns</span></div><div><b>Environment</b><span>Where it acts</span></div><div><b>State</b><span>Current situation</span></div><div><b>Action</b><span>Choice / movement</span></div><div><b>Reward</b><span>Feedback received</span></div></div></div></div>
+ <div class="slide-foot">02 — REINFORCEMENT LEARNING</div>
+</section>
+<section class="slide" id="slide-3" aria-label="Slide 3: What is SARSA">
+ <div class="slide-head"><span class="eyebrow">02 — THE ALGORITHM</span><h2>What is <em>SARSA?</em></h2><p>State–Action–Reward–State–Action</p></div>
+ <div class="sarsa-banner"><div class="sarsa-letters"><span>S</span><span>A</span><span>R</span><span>S′</span><span>A′</span></div><div class="sarsa-words"><span>State</span><span>Action</span><span>Reward</span><span>Next State</span><span>Next Action</span></div></div>
+ <div class="sarsa-body"><div class="definition large"><b>SARSA is an On-Policy Temporal Difference (TD) learning algorithm.</b><p>It learns the value of an action by updating Q using the next action actually selected by its current policy.</p></div><div class="feature-list"><article><span>01</span><div><b>On-policy learning</b><p>Uses the same policy to choose and evaluate actions.</p></div></article><article><span>02</span><div><b>Step-by-step updates</b><p>Updates Q-values after each transition.</p></div></article><article><span>03</span><div><b>Exploration & exploitation</b><p>Often uses an ε-greedy policy to balance trying and choosing.</p></div></article></div></div>
+ <div class="slide-foot">03 — SARSA CONCEPT</div>
+</section>
+<section class="slide" id="slide-4" aria-label="Slide 4: Flowchart and pseudocode">
+ <div class="slide-head compact"><span class="eyebrow">03 — HOW IT WORKS</span><h2>SARSA <em>Flowchart & Pseudocode</em></h2><p>Choose an action, observe the result, choose the next action, then update Q.</p></div>
+ <div class="algorithm-layout"><div class="pseudo-panel"><div class="panel-title">PSEUDOCODE</div><pre>Initialize Q(s, a) = 0
+Set α, γ, ε, and episodes N
 
-  <main>
-    <section class="hero section-wrap" id="home">
-      <span class="sticker star star-one">✦</span><span class="sticker heart">♥</span><span class="sticker flower">✿</span>
-      <div class="hero-copy">
-        <span class="eyebrow">GROUP 9 · REINFORCEMENT LEARNING</span>
-        <h1>Let’s learn<br><span>SARSA!</span></h1>
-        <p>Discover how an agent learns to make decisions through actions, rewards, and experience.</p>
-        <div class="hero-actions">
-          <a class="btn btn-dark" href="#overview">Start Learning <span>↗</span></a>
-          <a class="text-link" href="#simulation">Try the simulation ↓</a>
-        </div>
-      </div>
-      <div class="hero-art" aria-label="Ilustrasi robot pada grid">
-        <div class="art-spark spark-a">✦</div><div class="art-spark spark-b">✧</div>
-        <div class="mini-grid">
-          <div class="mini-cell start">S</div><div class="mini-cell">·</div><div class="mini-cell">·</div><div class="mini-cell">·</div>
-          <div class="mini-cell">·</div><div class="mini-cell wall">X</div><div class="mini-cell">·</div><div class="mini-cell wall">X</div>
-          <div class="mini-cell">·</div><div class="mini-cell">·</div><div class="mini-cell">·</div><div class="mini-cell wall">X</div>
-          <div class="mini-cell">·</div><div class="mini-cell">·</div><div class="mini-cell">·</div><div class="mini-cell goal">G</div>
-        </div>
-        <div class="robot-bubble">🤖<small>Let’s find the goal!</small></div>
-      </div>
-      <div class="hero-note">State · Action · Reward · State · Action</div>
-    </section>
+for each episode:
+    Observe initial state s
+    Choose action a using ε-greedy
 
-    <section class="section-wrap section-block" id="overview">
-      <div class="section-heading"><span class="eyebrow">01 — GETTING STARTED</span><h2>What is SARSA?</h2><p>Understand the learning process before exploring the simulation.</p></div>
-      <div class="definition-card">
-        <div class="definition-icon">🧠</div>
-        <div><h3>State–Action–Reward–State–Action</h3><p>SARSA is an <strong>on-policy Temporal Difference (TD) learning</strong> algorithm. It learns the value of an action by using the next action actually selected by the current policy.</p></div>
-        <span class="card-spark">✦</span>
-      </div>
-      <div class="concept-grid" id="concept">
-        <article class="concept-card mint"><span class="concept-icon">🧍</span><h3>Agent</h3><p>The learner that interacts with the environment. In our case: a robot.</p></article>
-        <article class="concept-card yellow"><span class="concept-icon">🌍</span><h3>Environment</h3><p>The world where the agent moves. Here, it is a 4 × 5 Grid World.</p></article>
-        <article class="concept-card lavender"><span class="concept-icon">📍</span><h3>State</h3><p>The current position of the robot, represented by a coordinate.</p></article>
-        <article class="concept-card pink"><span class="concept-icon">🕹️</span><h3>Action</h3><p>The available movement: up, down, left, or right.</p></article>
-        <article class="concept-card cream"><span class="concept-icon">🎁</span><h3>Reward</h3><p>Feedback received after an action, such as +10, −1, or −5.</p></article>
-      </div>
-    </section>
+    while s is not terminal:
+        Execute a
+        Observe reward r and next state s′
+        Choose next action a′ using ε-greedy
 
-    <section class="section-wrap section-block formula-section" id="formula">
-      <div class="section-heading"><span class="eyebrow">02 — THE UPDATE RULE</span><h2>How SARSA learns</h2><p>The Q-value is updated after the agent observes its next state and chooses its next action.</p></div>
-      <div class="formula-card">
-        <div class="formula-label">SARSA UPDATE RULE</div>
-        <div class="formula">Q(s, a) ← Q(s, a) + α [r + γ Q(s′, a′) − Q(s, a)]</div>
-        <div class="formula-legend">
-          <div><b>s, a</b><span>Current state and action</span></div><div><b>α</b><span>Learning rate</span></div>
-          <div><b>r</b><span>Immediate reward</span></div><div><b>γ</b><span>Discount factor</span></div>
-          <div><b>s′, a′</b><span>Next state and next action</span></div><div><b>TD Error</b><span>Difference used to update Q</span></div>
-        </div>
-      </div>
-      <div class="calculation-card">
-        <div><div class="eyebrow">TRY A MANUAL UPDATE</div><h3>Let’s calculate the new Q-value</h3><p>Use the initial example values from the presentation.</p></div>
-        <div class="parameter-list">
-          <label>Q(s, a)<input id="qCurrent" type="number" value="0" step="any"></label>
-          <label>Learning rate (α)<input id="alpha" type="number" value="0.1" min="0" max="1" step="any"></label>
-          <label>Reward (r)<input id="reward" type="number" value="-1" step="any"></label>
-          <label>Discount factor (γ)<input id="gamma" type="number" value="0.9" min="0" max="1" step="any"></label>
-          <label>Q(s′, a′)<input id="qNext" type="number" value="0" step="any"></label>
-        </div>
-        <button class="btn btn-dark" id="calculateBtn">Calculate Q-value</button>
-        <div class="calculation-result" id="calculationResult" aria-live="polite">New Q-value: <strong>−0.1</strong><small>0 + 0.1 × [−1 + (0.9 × 0) − 0]</small></div>
-      </div>
-    </section>
+        Q(s,a) ← Q(s,a) + α [
+          r + γQ(s′,a′) − Q(s,a)
+        ]
 
-    <section class="section-wrap section-block" id="simulation">
-      <div class="section-heading"><span class="eyebrow">03 — CASE STUDY</span><h2>Robot navigation</h2><p>Help the robot find its way to the goal while avoiding obstacles.</p></div>
-      <div class="case-intro">
-        <div><h3>Grid World · 4 × 5</h3><p>The robot starts at <b>(0, 0)</b> and must reach <b>(3, 4)</b>. Each move gives feedback from the environment.</p></div>
-        <div class="reward-tags"><span class="tag tag-good">Goal +10</span><span class="tag tag-neutral">Step −1</span><span class="tag tag-bad">Obstacle / wall −5</span></div>
-      </div>
-      <div class="sim-layout">
-        <div class="grid-panel">
-          <div class="grid-title"><span>YOUR ROBOT’S WORLD</span><span class="live-dot">● LIVE</span></div>
-          <div class="world-grid" id="worldGrid" role="grid" aria-label="Grid World 4 kali 5"></div>
-          <div class="grid-legend"><span>🤖 Robot</span><span>✦ Goal</span><span>■ Obstacle</span><span>· Empty cell</span></div>
-        </div>
-        <div class="control-panel">
-          <div class="status-line"><span>Current position</span><strong id="positionValue">(0, 0)</strong></div>
-          <div class="status-line"><span>Last reward</span><strong id="rewardValue">—</strong></div>
-          <div class="status-line"><span>Steps taken</span><strong id="stepsValue">0</strong></div>
-          <div class="status-line"><span>Episode status</span><strong id="statusValue">Ready</strong></div>
-          <div class="direction-pad">
-            <button data-move="up" class="move-up" aria-label="Move up">↑</button>
-            <button data-move="left" aria-label="Move left">←</button>
-            <button data-move="down" aria-label="Move down">↓</button>
-            <button data-move="right" aria-label="Move right">→</button>
-          </div>
-          <p class="control-hint">Use the arrow buttons or keyboard arrow keys to move the robot.</p>
-          <button class="btn btn-dark full-btn" id="resetBtn">↻ Reset simulation</button>
-          <div class="feedback" id="feedback" aria-live="polite">The robot is ready. Choose its first action!</div>
-        </div>
-      </div>
-      <div class="history-card"><h3>Movement history</h3><ol id="historyList"><li>Waiting for the first move...</li></ol></div>
-    </section>
+        s ← s′
+        a ← a′
 
-    <section class="section-wrap section-block quiz-section" id="quiz">
-      <div class="section-heading"><span class="eyebrow">04 — QUICK CHECK</span><h2>Ready for a mini quiz?</h2><p>Check what you have learned about SARSA.</p></div>
-      <div class="quiz-card">
-        <span class="quiz-count" id="quizCount">QUESTION 1 / 3</span>
-        <h3 id="questionText">What does the second “S” in SARSA represent?</h3>
-        <div class="quiz-options" id="quizOptions">
-          <button class="quiz-option" data-answer="0">State</button><button class="quiz-option" data-answer="1">Reward</button><button class="quiz-option" data-answer="2">Action</button>
-        </div>
-        <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
-        <button class="btn btn-dark" id="nextQuestion" disabled>Next question →</button>
-      </div>
-    </section>
-
-    <section class="closing section-wrap">
-      <span class="closing-star">✦</span><span class="eyebrow">YOU MADE IT!</span><h2>Learning happens<br>one action at a time.</h2><p>Thank you for exploring SARSA with Group 9.</p><a class="btn btn-dark" href="#home">Back to top ↑</a>
-    </section>
-  </main>
-  <footer><span>Made with ♡ by Group 9</span><span>SARSA Interactive Learning</span></footer>
-  <script src="script.js"></script>
-</body>
-</html>
+Derive policy from learned Q-values
+Return policy and path to goal</pre></div>
+ <div class="flow-panel"><div class="panel-title">FLOWCHART</div><div class="flowchart"><div class="flow-pill">START</div><div class="flow-line"></div><div class="flow-box">Initialize Q(s,a) = 0<br>Set α, γ, ε, N</div><div class="flow-line"></div><div class="flow-box">Observe state s<br>Choose action a (ε-greedy)</div><div class="flow-line"></div><div class="flow-box pink-box">Execute a → observe r, s′<br>Choose a′ (ε-greedy)<br>Update Q using SARSA</div><div class="flow-line"></div><div class="flow-diamond">Terminal<br>state?</div><div class="flow-branches"><span>NO ↺ repeat</span><span>YES ↓</span></div><div class="flow-box">Derive learned policy</div><div class="flow-line"></div><div class="flow-pill end-pill">END</div></div></div></div>
+ <div class="slide-foot">04 — SARSA PROCESS</div>
+</section>
+<section class="slide" id="slide-5" aria-label="Slide 5: Formula and case study">
+ <div class="slide-head compact"><span class="eyebrow">04 — THE MATHEMATICS</span><h2>SARSA <em>Update Rule</em></h2><p>How does the algorithm update the value of a state-action pair?</p></div>
+ <div class="formula-hero">Q(s,a) ← Q(s,a) + α [r + γQ(s′,a′) − Q(s,a)]</div>
+ <div class="parameter-grid"><div><b>Q(s,a)</b><span>Current state-action value</span></div><div><b>α</b><span>Learning rate</span></div><div><b>r</b><span>Immediate reward</span></div><div><b>γ</b><span>Discount factor</span></div><div><b>Q(s′,a′)</b><span>Next state-action value</span></div><div><b>TD Error</b><span>Difference between target and current Q</span></div></div>
+ <div class="case-question"><div class="question-icon">🧩</div><div><b>CASE STUDY — ROBOT NAVIGATION</b><p>A robot moves in a 4 × 5 Grid World to reach the goal while avoiding obstacles. How can SARSA help it learn a suitable path?</p><div class="question-tags"><span>How does it choose an action?</span><span>How is Q updated?</span><span>How does it learn the path?</span></div></div></div>
+ <div class="slide-foot">05 — FORMULA & CASE STUDY</div>
+</section>
+<section class="slide" id="slide-6" aria-label="Slide 6: Grid World and manual calculation">
+ <div class="slide-head compact"><span class="eyebrow">05 — CASE STUDY</span><h2>Robot in <em>Grid World</em></h2><p>4 rows × 5 columns · each attempt to reach the goal is an episode.</p></div>
+ <div class="gridworld-layout"><div class="world-card"><div class="world-grid" aria-label="Grid World map"><span class="s-cell">S</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span class="x-cell">X</span><span>·</span><span class="x-cell">X</span><span>·</span><span>·</span><span>·</span><span>·</span><span class="x-cell">X</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span class="g-cell">G</span></div><div class="legend"><span><i class="start-dot"></i> Start (0,0)</span><span><i class="obstacle-dot"></i> Obstacle</span><span><i class="goal-dot"></i> Goal (3,4)</span></div></div>
+ <div class="world-info"><div class="rule-card"><b>Environment rules</b><ul><li>Actions: up, down, left, right</li><li>Cannot pass obstacles or walls</li><li>Episode ends when goal is reached</li></ul></div><div class="reward-rules"><div><b>+10</b><span>Reach goal</span></div><div><b>−1</b><span>Each valid step</span></div><div><b>−5</b><span>Collision</span></div></div><div class="manual-card"><b>Manual Q-value calculation</b><p>Q(s,a)=0 · α=0.1 · r=−1 · γ=0.9 · Q(s′,a′)=0</p><div class="calculation">Q<sub>new</sub> = 0 + 0.1 [−1 + (0.9 × 0) − 0] <strong>= −0.1</strong></div><small>This is one initial update. Q-values change as learning continues.</small></div></div></div>
+ <div class="slide-foot">06 — GRID WORLD & MANUAL CALCULATION</div>
+</section>
+<section class="slide" id="slide-7" aria-label="Slide 7: Program implementation">
+ <div class="slide-head"><span class="eyebrow">06 — LIVE DEMONSTRATION</span><h2>Program <em>Implementation</em></h2><p>Let’s run the SARSA program in Visual Studio Code.</p></div>
+ <div class="live-layout"><div class="vscode-card"><div class="window-bar"><i></i><i></i><i></i><span>VS CODE · sarsa_gridworld.py</span></div><div class="code-lines"><span><b>01</b> <em>import</em> numpy <em>as</em> np</span><span><b>02</b> <em>import</em> random</span><span><b>03</b> </span><span><b>04</b> <em>def</em> <strong>sarsa</strong>(episodes, alpha, gamma, epsilon):</span><span><b>05</b> &nbsp;&nbsp;initialize Q-table</span><span><b>06</b> &nbsp;&nbsp;<em>for</em> episode <em>in</em> range(episodes):</span><span><b>07</b> &nbsp;&nbsp;&nbsp;&nbsp;choose action using ε-greedy</span><span><b>08</b> &nbsp;&nbsp;&nbsp;&nbsp;observe reward and next state</span><span><b>09</b> &nbsp;&nbsp;&nbsp;&nbsp;update Q(s,a) with SARSA</span><span><b>10</b> &nbsp;&nbsp;<em>return</em> learned policy</span><span class="cursor-line"><b>11</b> </span></div></div>
+ <div class="run-steps"><div><span>1</span><b>Open the project</b><p>Open the Python file in VS Code.</p></div><div><span>2</span><b>Run the program</b><p>Execute the SARSA training script.</p></div><div><span>3</span><b>Observe learning</b><p>Show the training output and the learned path.</p></div><div class="live-note">The actual program is demonstrated live during the presentation.</div></div></div>
+ <div class="slide-foot">07 — LIVE PROGRAM DEMO</div>
+</section>
+<section class="slide" id="slide-8" aria-label="Slide 8: Program results">
+ <div class="slide-head"><span class="eyebrow">07 — THE OUTPUT</span><h2>Program <em>Results</em></h2><p>What path did the robot learn after SARSA training?</p></div>
+ <div class="result-layout"><div class="result-placeholder"><div class="placeholder-icon">▧</div><b>PLACE YOUR ACTUAL PROGRAM OUTPUT HERE</b><p>Insert a screenshot of the Grid World result after running the program.</p><span>Keep this area open for the live result.</span></div><div class="result-side"><div class="result-stat"><small>LEARNED PATH</small><b>—</b><span>Fill in from actual output</span></div><div class="result-stat"><small>TOTAL STEPS</small><b>—</b><span>Fill in from actual output</span></div><div class="result-stat"><small>TRAINING EPISODES</small><b>—</b><span>Use the program setting</span></div><div class="result-reminder">Only enter values produced by the actual program. No sample metrics are assumed.</div></div></div>
+ <div class="slide-foot">08 — PROGRAM RESULTS</div>
+</section>
+<section class="slide closing" id="slide-9" aria-label="Slide 9: Conclusion">
+ <div class="closing-sticker">✦</div><span class="eyebrow">08 — WRAP UP</span><h2>Learning happens<br>one action at a time.</h2><div class="closing-sarsa">S · A · R · S′ · A′</div><p>SARSA learns through interaction, feedback, and continuous Q-value updates. By considering the next action selected by its current policy, the agent gradually improves its decisions.</p><div class="thanks">THANK YOU! <span>♥</span></div><div class="slide-foot">09 — CONCLUSION</div>
+</section>
+</main>
+<div class="deck-controls"><button id="prevBtn" aria-label="Previous slide">←</button><div class="dots" id="slideDots"></div><span id="slideCounter">1 / 9</span><button id="nextBtn" aria-label="Next slide">→</button></div>
+<div class="keyboard-hint">Use ← → arrow keys to navigate</div>
+<script src="script.js"></script>
+</body></html>
