@@ -1,31 +1,27 @@
 (() => {
- const slides=[...document.querySelectorAll(".slide")];
- const prev=document.getElementById("prevBtn"),next=document.getElementById("nextBtn");
- const counter=document.getElementById("slideCounter"),topCounter=document.getElementById("topCounter"),dots=document.getElementById("slideDots");
- let current=0;
- slides.forEach((slide,i)=>{const dot=document.createElement("button");dot.type="button";dot.setAttribute("aria-label","Go to slide "+(i+1));dot.addEventListener("click",()=>show(i));dots.appendChild(dot);});
- const dotButtons=[...dots.children];
- function show(index,updateHash=true){
-   current=Math.max(0,Math.min(slides.length-1,index));
-   slides.forEach((slide,i)=>{slide.classList.toggle("active",i===current);slide.setAttribute("aria-hidden",i===current?"false":"true");});
-   dotButtons.forEach((dot,i)=>dot.classList.toggle("active",i===current));
-   counter.textContent=(current+1)+" / "+slides.length;
-   topCounter.textContent=String(current+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");
-   prev.disabled=current===0;next.disabled=current===slides.length-1;
-   if(updateHash) history.replaceState(null,"","#slide-"+(current+1));
- }
- function fromHash(){const match=location.hash.match(/slide-(\d+)/);show(match?Number(match[1])-1:0,false);}
- prev.addEventListener("click",()=>show(current-1));
- next.addEventListener("click",()=>show(current+1));
- document.addEventListener("keydown",event=>{
-   if(["ArrowRight","PageDown"," "].includes(event.key)){event.preventDefault();show(current+1);}
-   else if(["ArrowLeft","PageUp"].includes(event.key)){event.preventDefault();show(current-1);}
-   else if(event.key==="Home")show(0);
-   else if(event.key==="End")show(slides.length-1);
- });
- window.addEventListener("hashchange",fromHash);
- let touchStart=0;
- document.addEventListener("touchstart",e=>{touchStart=e.changedTouches[0].screenX;},{passive:true});
- document.addEventListener("touchend",e=>{const delta=e.changedTouches[0].screenX-touchStart;if(Math.abs(delta)>65)show(current+(delta<0?1:-1));},{passive:true});
- fromHash();
+ const slides=[...document.querySelectorAll(".slide")],prev=document.getElementById("prevBtn"),next=document.getElementById("nextBtn"),counter=document.getElementById("slideCounter"),topCounter=document.getElementById("topCounter"),dots=document.getElementById("slideDots");let current=0;
+ slides.forEach((_,i)=>{const d=document.createElement("button");d.type="button";d.setAttribute("aria-label","Go to slide "+(i+1));d.addEventListener("click",()=>show(i));dots.appendChild(d)});const dotButtons=[...dots.children];
+ function show(i,hash=true){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,n)=>{s.classList.toggle("active",n===current);s.setAttribute("aria-hidden",n===current?"false":"true")});dotButtons.forEach((d,n)=>d.classList.toggle("active",n===current));counter.textContent=(current+1)+" / "+slides.length;topCounter.textContent=String(current+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");prev.disabled=current===0;next.disabled=current===slides.length-1;if(hash)history.replaceState(null,"","#slide-"+(current+1))}
+ function fromHash(){const m=location.hash.match(/slide-(\d+)/);show(m?Number(m[1])-1:0,false)}prev.addEventListener("click",()=>show(current-1));next.addEventListener("click",()=>show(current+1));document.addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();show(current+1)}else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();show(current-1)}else if(e.key==="Home")show(0);else if(e.key==="End")show(slides.length-1)});window.addEventListener("hashchange",fromHash);let touch=0;document.addEventListener("touchstart",e=>touch=e.changedTouches[0].screenX,{passive:true});document.addEventListener("touchend",e=>{const d=e.changedTouches[0].screenX-touch;if(Math.abs(d)>65)show(current+(d<0?1:-1))},{passive:true});fromHash();
+ const ROWS=4,COLS=5,START=[0,0],GOAL=[3,4],BLOCKS=new Set(["1,1","1,3","2,3"]),ACTIONS=[[ -1,0,"up"],[1,0,"down"],[0,-1,"left"],[0,1,"right"]];
+ const key=(p)=>p[0]+","+p[1],valid=(p)=>p[0]>=0&&p[0]<ROWS&&p[1]>=0&&p[1]<COLS&&!BLOCKS.has(key(p)),same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+ let manual=[...START],manualDone=false;
+ function drawGrid(el,pos,path=[]){el.innerHTML="";for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const p=[r,c],cell=document.createElement("span");if(BLOCKS.has(key(p))){cell.className="x-cell";cell.textContent="X"}else if(same(p,GOAL)){cell.className="g-cell";cell.textContent="⭐"}else if(same(p,START)){cell.className="s-cell";cell.textContent="S"}else cell.textContent="·";if(path.some(q=>same(q,p)))cell.classList.add("path-cell");if(same(p,pos)){cell.className="robot-cell";cell.textContent="🤖"}el.appendChild(cell)}}
+ const manualGrid=document.getElementById("manualGrid"),feedback=document.getElementById("manualFeedback");
+ function drawManual(){drawGrid(manualGrid,manual);if(manualDone)feedback.textContent="Goal reached! Episode selesai. Tekan Reset untuk mencoba lagi."}
+ function manualMove(dir){if(manualDone){feedback.textContent="Goal sudah tercapai. Tekan Reset untuk memulai episode baru.";return}const action=ACTIONS.find(a=>a[2]===dir),n=[manual[0]+action[0],manual[1]+action[1]];if(!valid(n)){feedback.textContent="Collision! Robot tetap di posisi ("+key(manual)+"). Reward = −5.";drawManual();return}manual=n;if(same(manual,GOAL)){manualDone=true;feedback.textContent="Hebat! Robot mencapai goal. Reward = +10."}else feedback.textContent="Robot bergerak ke ("+key(manual)+"). Step reward = −1.";drawManual()}
+ document.querySelectorAll("[data-manual]").forEach(b=>b.addEventListener("click",()=>manualMove(b.dataset.manual)));document.getElementById("resetManual").addEventListener("click",()=>{manual=[...START];manualDone=false;feedback.textContent="Robot berada di titik awal. Pilih arah gerak.";drawManual()});drawManual();
+ // SARSA training on the same 4x5 environment.
+ const Q={};const q=(s,a)=>Q[s+"|"+a]??0,setQ=(s,a,v)=>Q[s+"|"+a]=v,terminal=p=>same(p,GOAL);
+ function choose(s,eps){if(Math.random()<eps)return Math.floor(Math.random()*4);let best=-Infinity,choices=[];for(let a=0;a<4;a++){const v=q(s,a);if(v>best+1e-9){best=v;choices=[a]}else if(Math.abs(v-best)<1e-9)choices.push(a)}return choices[Math.floor(Math.random()*choices.length)]}
+ function transition(p,a){const act=ACTIONS[a],n=[p[0]+act[0],p[1]+act[1]];if(!valid(n))return {next:[...p],reward:-5};return {next:n,reward:terminal(n)?10:-1}}
+ function train(){for(const k in Q)delete Q[k];const alpha=.1,gamma=.9,epsilon=.15,episodes=2500,maxSteps=100;for(let ep=0;ep<episodes;ep++){let p=[...START],a=choose(key(p),epsilon),steps=0;while(!terminal(p)&&steps<maxSteps){const out=transition(p,a),np=out.next,ns=key(np),na=terminal(np)?0:choose(ns,epsilon),old=q(key(p),a),nextQ=terminal(np)?0:q(ns,na),updated=old+alpha*(out.reward+gamma*nextQ-old);setQ(key(p),a,updated);p=np;a=na;steps++}}return extractPath(maxSteps)}
+ function extractPath(maxSteps){let p=[...START],path=[[...p]],totalReward=0;for(let i=0;i<maxSteps&&!terminal(p);i++){let a=chooseGreedy(key(p)),out=transition(p,a);if(same(out.next,p)) { // avoid a learned tie that repeatedly selects a collision
+    const ranked=ACTIONS.map((_,idx)=>({idx,v:q(key(p),idx),next:transition(p,idx).next})).filter(x=>!same(x.next,p)).sort((x,y)=>y.v-x.v);if(ranked.length)out=transition(p,ranked[0].idx)
+  }p=out.next;totalReward+=out.reward;path.push([...p]);if(same(p,GOAL))break}return {path,totalReward}}
+ function chooseGreedy(s){let best=-Infinity,ids=[];for(let a=0;a<4;a++){let v=q(s,a);if(v>best+1e-8){best=v;ids=[a]}else if(Math.abs(v-best)<1e-8)ids.push(a)}return ids[Math.floor(Math.random()*ids.length)]}
+ const run=document.getElementById("runSarsa"),reset=document.getElementById("resetSarsa"),status=document.getElementById("trainingStatus"),outGrid=document.getElementById("resultGrid");
+ function clearOutput(){drawGrid(outGrid,[-1,-1]);document.getElementById("pathOutput").textContent="—";document.getElementById("stepsOutput").textContent="—";document.getElementById("episodesOutput").textContent="—";document.getElementById("outputCaption").textContent="Output akan muncul setelah training dijalankan.";status.textContent="Program belum dijalankan."}
+ run.addEventListener("click",()=>{status.textContent="Training SARSA sedang berjalan…";const result=train(),path=result.path,goalReached=same(path[path.length-1],GOAL);drawGrid(outGrid,GOAL,path);document.getElementById("pathOutput").textContent=path.map(key).join(" → ");document.getElementById("stepsOutput").textContent=String(path.length-1);document.getElementById("episodesOutput").textContent="2,500";document.getElementById("outputCaption").textContent=goalReached?"Agent menemukan jalur menuju goal. Jalur ditandai dengan warna hijau.":"Agent belum mencapai goal pada ekstraksi jalur ini; coba jalankan training kembali.";status.textContent="Training selesai. "+(goalReached?"Goal berhasil dicapai.":"Belum mencapai goal.")});
+ reset.addEventListener("click",clearOutput);clearOutput();
 })();
