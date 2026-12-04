@@ -495,3 +495,11 @@
     zoom:.84;
   }
 }
+
+
+/* Skala lebih kecil untuk keseluruhan isi slide 2–8 */
+@media (min-width:901px) {
+  .slide:not(.cover) > :not(.slide-foot):not(.closing-sticker) {
+    zoom:.70;
+  }
+}
