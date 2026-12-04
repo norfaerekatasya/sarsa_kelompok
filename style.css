@@ -377,3 +377,113 @@
   body .deck-controls .dots { gap:7px !important; }
   .keyboard-hint { font-size:.72rem !important; bottom:23px !important; }
 }
+
+
+/* Koreksi ukuran untuk tampilan publik GitHub Pages: isi slide harus muat */
+@media (min-width:901px) {
+  body .deck .slide:not(.cover) {
+    padding:2vh 5vw 6vh !important;
+    justify-content:center !important;
+  }
+  body .deck .slide:not(.cover) .slide-head {
+    margin-bottom:1.5vh !important;
+    max-width:1200px !important;
+  }
+  body .deck .slide:not(.cover) .eyebrow { font-size:.9rem !important; }
+  body .deck .slide:not(.cover) h2 {
+    font-size:clamp(2.5rem,3.7vw,3.8rem) !important;
+    line-height:1.04 !important; margin:7px 0 !important;
+  }
+  body .deck .slide:not(.cover) .slide-head p {
+    font-size:clamp(1rem,1.25vw,1.2rem) !important;
+    line-height:1.35 !important;
+  }
+
+  /* Slide konsep SARSA */
+  body .deck .sarsa-banner {
+    width:min(980px,100%) !important;
+    padding:18px 25px !important;
+    margin-bottom:2vh !important;
+    border-radius:18px !important;
+  }
+  body .deck .sarsa-letters span { font-size:3.4rem !important; }
+  body .deck .sarsa-words span { font-size:.88rem !important; }
+  body .deck .sarsa-body {
+    width:min(980px,100%) !important; gap:20px !important;
+  }
+  body .deck .definition { padding:20px 23px !important; }
+  body .deck .definition b,
+  body .deck .feature-list b,
+  body .deck .rule-card b,
+  body .deck .manual-card>b { font-size:1.12rem !important; }
+  body .deck .definition p,
+  body .deck .feature-list p,
+  body .deck .rule-card ul,
+  body .deck .manual-card p {
+    font-size:.94rem !important; line-height:1.45 !important;
+  }
+  body .deck .feature-list { gap:9px !important; }
+  body .deck .feature-list article { padding:11px 13px !important; gap:11px !important; }
+
+  /* Ukuran panel materi dan diagram */
+  body .deck .algorithm-layout,
+  body .deck .interactive-layout,
+  body .deck .program-layout { width:min(1120px,100%) !important; gap:18px !important; }
+  body .deck .pseudo-panel,
+  body .deck .flow-panel { min-height:350px !important; padding:15px 18px !important; }
+  body .deck .pseudo-panel pre { font-size:.9rem !important; line-height:1.42 !important; }
+  body .deck .flowchart { font-size:.85rem !important; }
+  body .deck .flow-box { min-width:245px !important; padding:8px 14px !important; }
+  body .deck .formula-hero {
+    width:min(1050px,100%) !important; padding:23px 18px !important;
+    font-size:clamp(1.5rem,2.2vw,2.2rem) !important; margin-bottom:18px !important;
+  }
+  body .deck .parameter-grid { width:min(1050px,100%) !important; gap:9px !important; margin-bottom:16px !important; }
+  body .deck .parameter-grid div { padding:11px 14px !important; gap:12px !important; }
+  body .deck .parameter-grid b { font-size:1.12rem !important; min-width:85px !important; }
+  body .deck .parameter-grid span,
+  body .deck .case-question p { font-size:.92rem !important; }
+  body .deck .case-question { width:min(1050px,100%) !important; padding:14px 18px !important; }
+
+  body .deck .interactive-world { padding:16px !important; }
+  body .deck .world-grid { max-width:410px !important; gap:7px !important; }
+  body .deck .world-grid span { font-size:1.5rem !important; }
+  body .deck .legend { font-size:.8rem !important; margin:10px 0 !important; }
+  body .deck .move-controls button,
+  body .deck .reset-btn { font-size:.88rem !important; padding:8px 12px !important; }
+  body .deck .rule-card,
+  body .deck .manual-card { padding:12px 15px !important; }
+  body .deck .reward-rules div { padding:10px 5px !important; }
+  body .deck .reward-rules b { font-size:1.25rem !important; }
+  body .deck .reward-rules span { font-size:.75rem !important; }
+  body .deck .calculation { font-size:1.15rem !important; }
+
+  body .deck .program-code { min-height:180px !important; padding:16px !important; font-size:.92rem !important; line-height:1.55 !important; }
+  body .deck .program-output { padding:15px 17px !important; }
+  body .deck .result-grid { max-width:390px !important; }
+  body .deck .result-grid span { font-size:1.5rem !important; }
+  body .deck .output-metrics { margin-top:10px !important; gap:7px !important; }
+  body .deck .output-metrics div { padding:8px !important; }
+  body .deck .output-metrics small { font-size:.65rem !important; }
+  body .deck .output-metrics b { font-size:.8rem !important; }
+  body .deck .closing h2 { font-size:clamp(3.8rem,6vw,6rem) !important; }
+  body .deck .closing>p { font-size:1.05rem !important; max-width:760px !important; }
+
+  /* Navigasi tetap jelas tetapi tidak menutupi materi */
+  body .deck-controls { padding:6px 11px !important; gap:10px !important; bottom:10px !important; }
+  body .deck-controls button { width:44px !important; height:44px !important; font-size:1.55rem !important; }
+  body .deck-controls #slideCounter { font-size:.82rem !important; min-width:38px !important; }
+  body .deck-controls .dots { gap:6px !important; }
+  body .deck-controls .dots button { width:8px !important; height:8px !important; }
+  body .deck .slide-foot { bottom:12px !important; font-size:.68rem !important; }
+  body .keyboard-hint { bottom:17px !important; font-size:.65rem !important; }
+}
+@media (min-width:901px) and (max-height:850px) {
+  body .deck .slide:not(.cover) { padding-top:1vh !important; padding-bottom:5vh !important; }
+  body .deck .slide:not(.cover) .slide-head { margin-bottom:1vh !important; }
+  body .deck .sarsa-banner { padding:13px 22px !important; margin-bottom:1.4vh !important; }
+  body .deck .sarsa-letters span { font-size:3rem !important; }
+  body .deck .sarsa-body { gap:16px !important; }
+  body .deck .feature-list { gap:7px !important; }
+  body .deck .feature-list article { padding:9px 12px !important; }
+}
