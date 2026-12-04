@@ -108,3 +108,89 @@
  .rule-card,.manual-card{padding:13px 17px}
  .program-code{min-height:190px;padding:18px;font-size:1rem}
 }
+
+
+/* Cover redesign: fill the canvas, bring elements closer, and add playful color */
+.cover{
+  grid-template-columns:1.05fr .95fr;
+  column-gap:2.5vw;
+  padding:3vh 6vw 7vh;
+  background:
+    radial-gradient(circle at 83% 17%, rgba(255,235,131,.95) 0 5%, transparent 5.2%),
+    radial-gradient(circle at 58% 83%, rgba(201,200,244,.72) 0 8%, transparent 8.2%),
+    linear-gradient(125deg,#bcebc5 0%,#c9f0cb 48%,#f7c9e4 100%);
+}
+.cover-copy{position:relative;z-index:2;max-width:720px}
+.cover-copy .eyebrow{
+  display:inline-block;background:#fff8e9;color:#3e6048;
+  border:2px solid var(--ink);border-radius:30px;padding:10px 18px;
+  font-size:1rem;letter-spacing:2.4px;box-shadow:3px 3px 0 var(--ink)
+}
+.cover h1{
+  font-size:clamp(6rem,11vw,11rem);
+  line-height:.82;letter-spacing:-.065em;margin:25px 0 30px;
+  text-shadow:3px 4px 0 rgba(25,21,28,.08)
+}
+.cover h1 em{
+  display:inline-block;font-size:1.03em;color:#f36bb5;
+  -webkit-text-stroke:2px var(--ink);
+  text-shadow:4px 5px 0 var(--ink), 7px 8px 0 rgba(255,255,255,.55)
+}
+.cover-copy p{
+  max-width:590px;font-size:clamp(1.35rem,1.8vw,1.8rem);
+  line-height:1.5;color:#354b3b;font-weight:700
+}
+.presented{
+  display:inline-block;background:#fffaf4;border:2px solid var(--ink);
+  border-radius:14px;padding:13px 18px;margin-top:25px;
+  font-size:1.2rem;box-shadow:3px 4px 0 var(--ink);color:#4c5c4c
+}
+.cover-art{min-height:540px;transform:scale(1.04)}
+.cover-grid{
+  width:min(100%,570px);gap:13px;padding:20px;
+  border-width:3px;border-radius:28px;box-shadow:8px 9px 0 var(--ink);
+  background:#fffaf4
+}
+.cover-grid span{font-size:clamp(1.8rem,2.5vw,2.7rem);border-radius:14px}
+.robot{
+  right:-2%;bottom:4%;padding:17px 24px;font-size:3.7rem;
+  border-width:3px;box-shadow:5px 5px 0 var(--ink)
+}
+.robot small{font-size:1rem}
+.spark{font-size:4.8rem;color:#f1a33c;text-shadow:2px 2px 0 var(--ink)}
+/* Larger, easier-to-hit slide navigation */
+.deck-controls{
+  bottom:20px;gap:19px;padding:11px 19px;border-width:3px;
+  box-shadow:4px 5px 0 var(--ink);border-radius:40px
+}
+.deck-controls button{
+  width:54px;height:54px;font-size:2rem;
+  border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)
+}
+.deck-controls #slideCounter{font-size:1rem;min-width:54px}
+.dots{gap:9px}
+.dots button{width:12px;height:12px;border:0;box-shadow:none}
+.keyboard-hint{font-size:.85rem;bottom:32px}
+@media(max-width:1100px) and (min-width:901px){
+ .cover{padding-left:4vw;padding-right:4vw;column-gap:1vw}
+ .cover h1{font-size:clamp(5.5rem,10vw,8.5rem)}
+ .cover-art{transform:scale(.96)}
+ .cover-grid{width:min(100%,490px)}
+}
+@media(max-width:900px){
+ .cover{grid-template-columns:1fr;grid-template-rows:auto auto;gap:8px;padding:5vh 7vw 12vh}
+ .cover h1{font-size:clamp(4.8rem,15vw,7rem);margin:17px 0 20px}
+ .cover-copy p{font-size:1.1rem}
+ .presented{font-size:.95rem;margin-top:14px}
+ .cover-art{min-height:260px;transform:scale(.88);margin-top:-10px}
+ .cover-grid{width:min(78%,360px);gap:7px;padding:11px}
+ .cover-grid span{font-size:1.35rem}
+ .robot{font-size:2.4rem;padding:9px 13px;right:4%;bottom:0}
+ .robot small{font-size:.65rem}
+ .spark{font-size:2.8rem}
+ .deck-controls{gap:9px;padding:7px 11px;bottom:9px}
+ .deck-controls button{width:43px;height:43px;font-size:1.6rem}
+ .deck-controls #slideCounter{font-size:.8rem;min-width:40px}
+ .dots{gap:6px}
+ .dots button{width:8px;height:8px}
+}
