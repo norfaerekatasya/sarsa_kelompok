@@ -555,3 +555,9 @@
   .result-layout{gap:14px}
   .result-details{padding:12px;gap:7px}
 }
+
+.run-python-btn{width:100%;border:2px solid var(--ink);border-radius:10px;background:var(--mint);padding:11px 13px;font-weight:1000;font-size:.9rem;cursor:pointer;box-shadow:2px 3px 0 var(--ink)}
+.run-python-btn:hover{background:#bce8c8}
+.run-python-btn:disabled{opacity:.6;cursor:wait}
+.python-status{font-size:.76rem;font-weight:800;color:var(--muted);padding:2px 3px}
+.python-output{margin:0;background:#202431;color:#d9f1df;border-radius:9px;padding:9px 11px;min-height:62px;max-height:100px;overflow:auto;white-space:pre-wrap;font: .72rem/1.45 Consolas,monospace}
