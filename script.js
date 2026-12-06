@@ -154,6 +154,45 @@
 
   renderManual();
 
+  // Jalankan file Python yang sama di browser menggunakan Pyodide.
+  const runPythonButton = document.getElementById("runPython");
+  const pythonStatus = document.getElementById("pythonStatus");
+  const pythonOutput = document.getElementById("pythonOutput");
+  let pyodideInstance = null;
+
+  runPythonButton.addEventListener("click", async () => {
+    runPythonButton.disabled = true;
+    pythonStatus.textContent = "Memuat runtime Python dan menjalankan program...";
+    pythonOutput.textContent = "";
+    try {
+      if (!window.loadPyodide) {
+        throw new Error("Runtime Python belum termuat. Periksa koneksi internet lalu muat ulang halaman.");
+      }
+      if (!pyodideInstance) {
+        pyodideInstance = await window.loadPyodide();
+      }
+      const response = await fetch("sarsa_grid_world.py");
+      if (!response.ok) throw new Error("File sarsa_grid_world.py tidak dapat dimuat.");
+      const sourceCode = await response.text();
+      pyodideInstance.globals.set("source_code", sourceCode);
+      const result = await pyodideInstance.runPythonAsync(
+        "import io, contextlib\\n" +
+        "_buffer = io.StringIO()\\n" +
+        "with contextlib.redirect_stdout(_buffer):\\n" +
+        "    exec(source_code, {})\\n" +
+        "_buffer.getvalue()"
+      );
+      pythonOutput.textContent = String(result);
+      if (result && typeof result.destroy === "function") result.destroy();
+      pythonStatus.textContent = "Selesai. Program Python berhasil dijalankan.";
+    } catch (error) {
+      pythonStatus.textContent = "Program belum dapat dijalankan: " + error.message;
+      pythonOutput.textContent = "Jika runtime browser tidak tersedia, unduh file Python dan jalankan melalui Visual Studio Code.";
+    } finally {
+      runPythonButton.disabled = false;
+    }
+  });
+
   // Jalur ini berasal dari output aktual program sarsa_grid_world.py.
   const learnedPath = [
     [0, 0], [1, 0], [2, 0], [2, 1],
