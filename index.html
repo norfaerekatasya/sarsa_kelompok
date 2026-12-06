@@ -1,44 +1,109 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Presentasi interaktif SARSA — Kelompok 9"><title>SARSA — Kelompok 9</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261204-10"></head>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Presentasi interaktif algoritma SARSA dan studi kasus navigasi robot Grid World 4 × 5.">
+<title>SARSA — Kelompok 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261206">
+</head>
 <body>
-<header class="topbar"><a class="brand" href="#slide-1"><span class="brand-mark">S</span>SARSA<span class="brand-dot">.</span></a><div class="top-meta">KELOMPOK 9 · PEMBELAJARAN PENGUATAN</div><div class="top-counter" id="topCounter">01 / 08</div></header>
+<header class="topbar"><a class="brand" href="#slide-1"><span class="brand-mark">S</span>SARSA<span class="brand-dot">.</span></a><div class="top-meta">KELOMPOK 9 · PEMBELAJARAN PENGUATAN</div><div class="top-counter" id="topCounter">01 / 09</div></header>
 <main class="deck" id="deck">
-<section class="slide cover active" id="slide-1"><div class="cover-copy"><span class="eyebrow">PRESENTASI KELOMPOK 9</span><h1>Yuk, belajar<br><em>SARSA!</em></h1><p>Bagaimana agen belajar mengambil keputusan melalui aksi, hadiah, dan pengalaman.</p><div class="presented">State Action Reward State Action</div></div><div class="cover-art"><div class="spark sp1">✦</div><div class="cover-grid"><span class="start">S</span><span>·</span><span>·</span><span>·</span><span>·</span><span class="wall">X</span><span>·</span><span class="wall">X</span><span>·</span><span>·</span><span>·</span><span class="wall">X</span><span>·</span><span>·</span><span>·</span><span class="tujuan">G</span></div><div class="robot">🤖<small>Temukan tujuan!</small></div></div><div class="slide-foot">01 — SAMPUL</div></section>
-<section class="slide" id="slide-2"><div class="slide-head"><span class="eyebrow">01 — KONSEP DASAR</span><h2>Pengantar <em>Reinforcement Learning</em></h2><p>Belajar melalui interaksi dengan lingkungan dan menerima umpan balik.</p></div><div class="rl-layout"><div class="rl-illustration"><div class="loop-node agent-node">🤖 <b>AGEN</b></div><div class="loop-arrow">AKSI →</div><div class="loop-node env-node">🌍 <b>LINGKUNGAN</b></div><div class="loop-arrow return">← HADIAH + KEADAAN</div><div class="loop-caption">Agen belajar melalui percobaan dan kesalahan.</div></div><div class="rl-copy"><div class="definition"><b>Apa itu Reinforcement Learning?</b><p>Metode pembelajaran mesin ketika agen belajar menentukan tindakan melalui interaksi dengan lingkungan untuk memperoleh total hadiah sebesar mungkin.</p></div><div class="reward-pair"><div class="reward good"><strong> + Hadiah</strong><span>Mendorong tindakan yang tepat.</span></div><div class="reward bad"><strong>− Hukuman</strong><span>Mengurangi tindakan yang tidak diinginkan.</span></div></div><div class="components"><div><b>Agen</b><span>Pihak yang belajar</span></div><div><b>Lingkungan</b><span>Tempat agen bertindak</span></div><div><b>Keadaan</b><span>Kondisi saat ini</span></div><div><b>Aksi</b><span>Pilihan / gerakan</span></div><div><b>Hadiah</b><span>Umpan balik</span></div></div></div></div><div class="slide-foot">02 — PEMBELAJARAN PENGUATAN</div></section>
-<section class="slide" id="slide-3"><div class="slide-head"><span class="eyebrow">02 — ALGORITMA SARSA</span><h2>Apa itu <em>SARSA?</em></h2><p>State - Action - Reward - State - Action</p></div><div class="sarsa-banner"><div class="sarsa-letters"><span>S</span><span>A</span><span>R</span><span>S′</span><span>A′</span></div><div class="sarsa-words"><span>Keadaan</span><span>Aksi</span><span>Hadiah</span><span>Keadaan Berikutnya</span><span>Aksi Berikutnya</span></div></div><div class="sarsa-body"><div class="definition large"><b>SARSA adalah algoritma pembelajaran Temporal Difference (TD) dengan kebijakan yang sama (On-Policy).</b><p>SARSA mempelajari nilai suatu aksi dengan memperbarui Q berdasarkan aksi berikutnya yang benar-benar dipilih oleh kebijakan saat ini.</p></div><div class="feature-list"><article><span>01</span><div><b>Pembelajaran On-Policy</b><p>Menggunakan kebijakan yang sama untuk memilih dan menilai aksi.</p></div></article><article><span>02</span><div><b>Pembaruan Bertahap</b><p>Memperbarui nilai Q pada setiap perpindahan keadaan.</p></div></article><article><span>03</span><div><b>Eksplorasi & Eksploitasi</b><p>Menggunakan ε-greedy untuk menyeimbangkan mencoba dan memilih aksi terbaik.</p></div></article></div></div><div class="slide-foot">03 — KONSEP SARSA</div></section>
-<section class="slide" id="slide-4"><div class="slide-head compact"><span class="eyebrow">03 — CARA KERJA SARSA</span><h2><em>Flowchart & Pseudocode</em> SARSA</h2><p>Pilih aksi, amati hasilnya, pilih aksi berikutnya, lalu perbarui nilai Q.</p></div><div class="algorithm-layout"><div class="pseudo-panel"><div class="panel-title">PSEUDOKODE</div><pre>Inisialisasi Q(s, a) = 0
-Tentukan α, γ, ε, dan jumlah episode N
+<section class="slide cover active" id="slide-1">
+  <div class="cover-copy"><span class="eyebrow">PRESENTASI KELOMPOK 9</span><h1>Yuk, belajar<br><em>SARSA!</em></h1><p>Memahami bagaimana agen belajar mengambil keputusan melalui aksi, hadiah, dan pengalaman.</p><div class="presented">State · Action · Reward · State · Action</div></div>
+  <div class="cover-art"><div class="spark sp1">✦</div><div class="cover-grid"><span class="start">S</span><span>·</span><span>·</span><span>·</span><span>·</span><span class="wall">X</span><span>·</span><span class="wall">X</span><span>·</span><span>·</span><span>·</span><span class="wall">X</span><span>·</span><span>·</span><span>·</span><span class="tujuan">G</span></div><div class="robot">🤖<small>Temukan tujuan!</small></div></div>
+  <div class="slide-foot">01 — SAMPUL</div>
+</section>
+<section class="slide" id="slide-2">
+  <div class="slide-head"><span class="eyebrow">01 — KONSEP DASAR</span><h2>Pengantar <em>Reinforcement Learning</em></h2><p>Metode pembelajaran mesin melalui interaksi dengan lingkungan.</p></div>
+  <div class="rl-layout"><div class="rl-illustration"><div class="loop-node agent-node">🤖 <b>AGEN</b></div><div class="loop-arrow">AKSI →</div><div class="loop-node env-node">🌍 <b>LINGKUNGAN</b></div><div class="loop-arrow return">← HADIAH + KEADAAN</div><div class="loop-caption">Agen belajar melalui percobaan dan kesalahan.</div></div>
+  <div class="rl-copy"><div class="definition"><b>Apa itu Reinforcement Learning?</b><p>Metode pembelajaran mesin ketika agen belajar menentukan tindakan melalui interaksi dengan lingkungan dan menerima umpan balik berupa reward.</p></div><div class="reward-pair"><div class="reward good"><strong>+ Hadiah</strong><span>Mendorong tindakan yang tepat.</span></div><div class="reward bad"><strong>− Hukuman</strong><span>Memberi penalti pada tindakan yang tidak diinginkan.</span></div></div><div class="components"><div><b>Agent</b><span>Pihak yang belajar</span></div><div><b>Environment</b><span>Tempat agen bertindak</span></div><div><b>State</b><span>Kondisi saat ini</span></div><div><b>Action</b><span>Tindakan yang dipilih</span></div><div><b>Reward</b><span>Umpan balik</span></div></div></div></div>
+  <div class="slide-foot">02 — REINFORCEMENT LEARNING</div>
+</section>
+<section class="slide" id="slide-3">
+  <div class="slide-head"><span class="eyebrow">02 — ALGORITMA SARSA</span><h2>Apa itu <em>SARSA?</em></h2><p>State — Action — Reward — State — Action</p></div>
+  <div class="sarsa-banner"><div class="sarsa-letters"><span>S</span><span>A</span><span>R</span><span>S′</span><span>A′</span></div><div class="sarsa-words"><span>Keadaan</span><span>Aksi</span><span>Hadiah</span><span>Keadaan Berikutnya</span><span>Aksi Berikutnya</span></div></div>
+  <div class="sarsa-body"><div class="definition large"><b>SARSA adalah algoritma Reinforcement Learning berbasis Temporal Difference (TD) dan termasuk metode On-Policy.</b><p>SARSA memperbarui nilai Q berdasarkan keadaan dan tindakan saat ini, reward, serta keadaan dan tindakan berikutnya yang benar-benar dipilih agen.</p></div><div class="feature-list"><article><span>01</span><div><b>On-Policy</b><p>Belajar berdasarkan kebijakan yang sedang digunakan agen.</p></div></article><article><span>02</span><div><b>Temporal Difference</b><p>Memperbarui nilai berdasarkan reward saat ini dan perkiraan berikutnya.</p></div></article><article><span>03</span><div><b>Exploration & Exploitation</b><p>Mencoba tindakan baru sekaligus memanfaatkan pengalaman sebelumnya.</p></div></article><article><span>04</span><div><b>Lima Komponen</b><p>State, Action, Reward, Next State, dan Next Action.</p></div></article></div></div>
+  <div class="slide-foot">03 — PENGERTIAN & KARAKTERISTIK SARSA</div>
+</section>
+<section class="slide" id="slide-4">
+  <div class="slide-head compact"><span class="eyebrow">03 — CARA KERJA SARSA</span><h2><em>Pseudocode & Flowchart</em></h2><p>Memilih aksi, mengamati hasil, memilih aksi berikutnya, lalu memperbarui nilai Q.</p></div>
+  <div class="algorithm-layout"><div class="pseudo-panel"><div class="panel-title">PSEUDOCODE SARSA</div><pre>Inisialisasi Q(s, a) = 0
+Tentukan α, γ, ε, dan jumlah episode
 
-untuk setiap episode:
+Untuk setiap episode:
     Amati keadaan awal s
     Pilih aksi a menggunakan ε-greedy
 
-    selama s belum menjadi keadaan akhir:
+    Selama episode belum berakhir:
         Jalankan aksi a
-        Amati hadiah r dan keadaan berikutnya s′
-        Pilih aksi berikutnya a′ menggunakan ε-greedy
-
-        Q(s,a) ← Q(s,a) + α [
-          r + γQ(s′,a′) − Q(s,a)
-        ]
-
+        Amati reward r dan keadaan s′
+        Pilih aksi berikutnya a′ (ε-greedy)
+        Perbarui Q(s,a) dengan rumus SARSA
         s ← s′
         a ← a′
 
-Bentuk kebijakan dari nilai Q yang dipelajari
-Kembalikan kebijakan dan jalur hasil pembelajaran</pre></div><div class="flow-panel"><div class="panel-title">DIAGRAM ALIR</div><div class="flowchart"><div class="flow-pill">MULAI</div><div class="flow-line"></div><div class="flow-box">Inisialisasi Q(s,a) = 0<br>Tentukan α, γ, ε, dan N</div><div class="flow-line"></div><div class="flow-box">Amati keadaan s<br>Pilih aksi a (ε-greedy)</div><div class="flow-line"></div><div class="flow-box pink-box">Jalankan a → amati r dan s′<br>Pilih a′ (ε-greedy)<br>Perbarui Q dengan SARSA</div><div class="flow-line"></div><div class="flow-diamond">Keadaan<br>akhir?</div><div class="flow-branches"><span>TIDAK ↺ ulangi</span><span>YA ↓</span></div><div class="flow-box">Bentuk kebijakan hasil pembelajaran</div><div class="flow-line"></div><div class="flow-pill end-pill">SELESAI</div></div></div></div><div class="slide-foot">04 — PROSES SARSA</div></section>
-<section class="slide" id="slide-5"><div class="slide-head compact"><span class="eyebrow">04 — PERHITUNGAN</span><h2><em>Rumus Pembaruan</em> SARSA</h2><p>Bagaimana algoritma memperbarui nilai dari pasangan keadaan dan aksi?</p></div><div class="formula-hero">Q(s,a) ← Q(s,a) + α [r + γQ(s′,a′) − Q(s,a)]</div><div class="parameter-grid"><div><b>Q(s,a)</b><span>Nilai keadaan dan aksi saat ini</span></div><div><b>α</b><span>Laju pembelajaran</span></div><div><b>r</b><span>Hadiah langsung</span></div><div><b>γ</b><span>Faktor diskonto</span></div><div><b>Q(s′,a′)</b><span>Nilai keadaan dan aksi berikutnya</span></div><div><b>Galat TD</b><span>Target dikurangi nilai Q saat ini</span></div></div><div class="case-question"><div class="question-icon">🧩</div><div><b>STUDI KASUS — NAVIGASI ROBOT</b><p>Sebuah robot bergerak pada peta permainan berukuran 4 × 5 untuk mencapai tujuan dan menghindari rintangan. Bagaimana SARSA membantunya mempelajari jalur yang tepat?</p><div class="question-tags"><span>1. Bagaimana robot memilih aksi?</span><span>2. Bagaimana nilai Q diperbarui?</span><span>3. Bagaimana robot mempelajari jalur?</span></div></div></div><div class="slide-foot">05 — RUMUS & STUDI KASUS</div></section>
-<section class="slide" id="slide-6"><div class="slide-head compact"><span class="eyebrow">05 — STUDI KASUS · INTERAKTIF</span><h2>Robot pada <em>peta permainan</em></h2><p>Gerakkan robot secara langsung. Mulai (0,0), tujuan (3,4), rintangan tidak boleh dilewati.</p></div><div class="interactive-layout"><div class="interactive-world"><div class="world-grid" id="manualGrid" aria-label="peta permainan Interaktif"></div><div class="legend"><span>🟩 Mulai</span><span>🟥 Rintangan</span><span>⭐ Tujuan</span><span>🤖 Robot</span></div><div class="move-controls"><button data-manual="up">↑ Atas</button><div><button data-manual="left">← Kiri</button><button data-manual="down">↓ Bawah</button><button data-manual="right">Kanan →</button></div><button id="resetManual" class="reset-btn">↻ Ulangi</button></div><div class="manual-feedback" id="manualFeedback">Robot berada di titik awal. Pilih arah gerak.</div></div><div class="interactive-explain"><div class="rule-card"><b>Aturan Lingkungan</b><ul><li>Aksi: up, down, left, right</li><li>Tidak dapat melewati rintangan atau dinding</li><li>Satu gerakan = satu langkah</li><li>Episode berakhir saat tujuan tercapai</li></ul></div><div class="reward-rules"><div><b>+10</b><span>Mencapai tujuan</span></div><div><b>−1</b><span>Langkah valid</span></div><div><b>−5</b><span>Menabrak</span></div></div><div class="manual-card"><b>Contoh Perhitungan Nilai Q</b><p>Q(s,a)=0 · α=0.1 · r=−1 · γ=0.9 · Q(s′,a′)=0</p><div class="calculation">Q<sub>new</sub> = 0 + 0.1 [−1 + (0.9 × 0) − 0]<strong> = −0.1</strong></div><small>Langkah: 0,9 × 0 = 0; isi kurung = −1; 0,1 × (−1) = −0,1.</small></div><div class="manual-note">Coba gerakkan robot ke rintangan atau dinding untuk melihat penalti −5. Capai bintang untuk memperoleh +10.</div></div></div><div class="slide-foot">06 — GRID WORLD & PERHITUNGAN MANUAL</div></section>
-<section class="slide" id="slide-7"><div class="slide-head compact"><span class="eyebrow">06 — IMPLEMENTASI PROGRAM</span><h2>Jalankan <em>Program SARSA</em></h2><p>Tekan tombol untuk melatih agen dan menampilkan jalur hasil pembelajaran pada slide ini.</p></div><div class="program-layout"><div class="program-panel"><div class="window-bar"><i></i><i></i><i></i><span>simulasi_sarsa.py · logika program</span></div><pre class="program-code">Q(s,a) ← Q(s,a) + α[r + γQ(s′,a′) − Q(s,a)]
+Bentuk kebijakan dari nilai Q yang dipelajari</pre></div>
+  <div class="flow-panel"><div class="panel-title">DIAGRAM ALIR</div><div class="flowchart"><div class="flow-pill">MULAI</div><div class="flow-line"></div><div class="flow-box">Inisialisasi Q(s,a) = 0<br>Tentukan α, γ, ε, dan episode</div><div class="flow-line"></div><div class="flow-box">Amati state s<br>Pilih action a (ε-greedy)</div><div class="flow-line"></div><div class="flow-box pink-box">Jalankan a → amati r dan s′<br>Pilih a′ → perbarui Q(s,a)</div><div class="flow-line"></div><div class="flow-diamond">Episode<br>berakhir?</div><div class="flow-branches"><span>TIDAK ↺ ulangi</span><span>YA ↓</span></div><div class="flow-box">Simpan kebijakan hasil pembelajaran</div><div class="flow-line"></div><div class="flow-pill end-pill">SELESAI</div></div></div></div>
+  <div class="slide-foot">04 — ALUR PEMBELAJARAN SARSA</div>
+</section>
+<section class="slide" id="slide-5">
+  <div class="slide-head compact"><span class="eyebrow">04 — RUMUS PEMBARUAN</span><h2><em>Q-Value</em> pada SARSA</h2><p>Nilai Q diperbarui berdasarkan pengalaman agen.</p></div>
+  <div class="formula-hero">Q(s,a) ← Q(s,a) + α [r + γQ(s′,a′) − Q(s,a)]</div>
+  <div class="parameter-grid"><div><b>Q(s,a)</b><span>Nilai state dan action saat ini</span></div><div><b>α</b><span>Learning rate / laju pembelajaran</span></div><div><b>r</b><span>Reward langsung</span></div><div><b>γ</b><span>Discount factor</span></div><div><b>Q(s′,a′)</b><span>Nilai state dan action berikutnya</span></div><div><b>TD Error</b><span>Selisih target dan nilai Q saat ini</span></div></div>
+  <div class="case-question"><div class="question-icon">🧩</div><div><b>STUDI KASUS — NAVIGASI ROBOT</b><p>Robot bergerak pada Grid World berukuran 4 × 5 untuk mencapai tujuan dan menghindari rintangan. SARSA membantu robot mempelajari tindakan melalui reward dan pembaruan nilai Q.</p><div class="question-tags"><span>Memilih tindakan</span><span>Memperbarui Q-value</span><span>Mempelajari jalur</span></div></div></div>
+  <div class="slide-foot">05 — RUMUS SARSA</div>
+</section>
+<section class="slide" id="slide-6">
+  <div class="slide-head compact"><span class="eyebrow">05 — STUDI KASUS</span><h2>Robot pada <em>Grid World 4 × 5</em></h2><p>Mulai (0,0), tujuan (3,4), dan hindari tiga rintangan.</p></div>
+  <div class="interactive-layout"><div class="interactive-world"><div class="world-grid" id="manualGrid" aria-label="Grid World interaktif"></div><div class="legend"><span>🟩 Mulai</span><span>🟥 Rintangan</span><span>⭐ Tujuan</span><span>🤖 Robot</span></div><div class="move-controls"><button data-manual="up">↑ Atas</button><div><button data-manual="left">← Kiri</button><button data-manual="down">↓ Bawah</button><button data-manual="right">Kanan →</button></div><button id="resetManual" class="reset-btn">↻ Ulangi</button></div><div class="manual-feedback" id="manualFeedback">Robot berada di titik awal (0,0). Pilih arah gerak.</div></div>
+  <div class="interactive-explain"><div class="rule-card"><b>Ketentuan Lingkungan</b><ul><li>Agent: Robot</li><li>State: Posisi robot</li><li>Action: Atas, bawah, kiri, kanan</li><li>Goal: (3,4)</li><li>Episode berakhir saat tujuan tercapai</li></ul></div><div class="reward-rules"><div><b>+10</b><span>Mencapai tujuan</span></div><div><b>−1</b><span>Setiap langkah</span></div><div><b>−5</b><span>Menabrak dinding/rintangan</span></div></div><div class="manual-card"><b>Contoh Perhitungan Manual</b><p>Q(s,a)=0 · α=0,1 · r=−1 · γ=0,9 · Q(s′,a′)=0</p><div class="calculation">Q baru = 0 + 0,1 [−1 + (0,9 × 0) − 0]<strong> = −0,1</strong></div><small>Ini contoh satu kali pembaruan Q-value, bukan hasil seluruh episode.</small></div></div></div>
+  <div class="slide-foot">06 — GRID WORLD & PERHITUNGAN MANUAL</div>
+</section>
+<section class="slide" id="slide-7">
+  <div class="slide-head compact"><span class="eyebrow">06 — IMPLEMENTASI PROGRAM</span><h2>Implementasi dengan <em>Python</em></h2><p>Program melatih robot menggunakan SARSA pada lingkungan Grid World yang sama.</p></div>
+  <div class="code-implementation"><div class="code-window"><div class="window-bar"><i></i><i></i><i></i><span>sarsa_grid_world.py · Python</span></div><pre>alpha = 0.1
+gamma = 0.9
+epsilon = 1.0
+episodes = 3000
 
-Untuk setiap episode:
-    pilih aksi dengan ε-greedy
-    jalankan aksi → amati hadiah dan keadaan berikutnya
-    pilih aksi berikutnya dengan ε-greedy
-    perbarui nilai Q(s,a)
-    lanjutkan ke keadaan dan aksi berikutnya
+for episode in range(episodes):
+    state = start
+    action = choose_action(state, epsilon)
 
-bentuk jalur dari nilai Q yang dipelajari</pre><div class="program-actions"><button id="runSarsa" class="run-btn">▶ Jalankan Pelatihan SARSA</button><button id="resetSarsa" class="reset-btn">↻ Ulangi</button></div><div class="training-status" id="pelatihanStatus">Program belum dijalankan.</div></div><div class="program-output"><div class="output-title">HASIL PETA PERMAINAN</div><div class="world-grid result-grid" id="resultGrid"></div><div class="output-metrics"><div><small>JALUR HASIL PEMBELAJARAN</small><b id="pathOutput">—</b></div><div><small>TOTAL LANGKAH</small><b id="stepsOutput">—</b></div><div><small>EPISODE</small><b id="episodesOutput">—</b></div></div><p class="output-caption" id="outputCaption">Output akan muncul setelah pelatihan dijalankan.</p></div></div><div class="slide-foot">07 — MENJALANKAN PROGRAM SARSA</div></section>
-<section class="slide closing" id="slide-8"><div class="closing-sticker">✦</div><span class="eyebrow">07 — KESIMPULAN</span><h2>Pembelajaran terjadi<br>selangkah demi selangkah.</h2><div class="closing-sarsa">S · A · R · S′ · A′</div><p>SARSA belajar melalui interaksi, umpan balik, dan pembaruan nilai Q secara terus-menerus. Dengan mempertimbangkan aksi berikutnya yang dipilih oleh kebijakannya, agen secara bertahap meningkatkan kualitas keputusannya.</p><div class="thanks">TERIMA KASIH! <span>♥</span></div><div class="slide-foot">08 — KESIMPULAN</div></section>
+    for step in range(100):
+        next_state, reward = move(state, action)
+        next_action = choose_action(next_state, epsilon)
+
+        old_q = get_q(state, action)
+        next_q = get_q(next_state, next_action)
+        new_q = old_q + alpha * (
+            reward + gamma * next_q - old_q
+        )
+        Q[(state, action)] = new_q
+
+        state = next_state
+        action = next_action
+
+    epsilon = max(0.05, epsilon * 0.995)</pre></div>
+  <div class="code-notes"><div class="code-note"><b>1. Inisialisasi</b><span>Q-Table dimulai dari nilai 0.</span></div><div class="code-note"><b>2. Pembelajaran</b><span>Robot belajar selama 3.000 episode.</span></div><div class="code-note"><b>3. Epsilon-greedy</b><span>Eksplorasi berkurang bertahap hingga minimum 0,05.</span></div><div class="code-note"><b>4. Pembaruan Q</b><span>Menggunakan reward dan aksi berikutnya yang dipilih.</span></div><a class="download-code" href="sarsa_grid_world.py" download>↓ Lihat / unduh program Python lengkap</a><p class="run-instruction">Untuk menjalankan: buka file di Visual Studio Code, lalu jalankan <code>python sarsa_grid_world.py</code> pada terminal.</p></div></div>
+  <div class="slide-foot">07 — KODE PROGRAM PYTHON</div>
+</section>
+<section class="slide" id="slide-8">
+  <div class="slide-head compact"><span class="eyebrow">07 — HASIL IMPLEMENTASI</span><h2>Jalur yang dipelajari <em>robot</em></h2><p>Hasil keluaran dari program Python dengan random seed 42.</p></div>
+  <div class="result-layout"><div class="result-card"><div class="result-title">VISUALISASI JALUR ROBOT</div><div class="world-grid result-grid" id="resultGrid"></div><div class="legend"><span>🟩 Jalur robot</span><span>🟥 Rintangan</span><span>⭐ Tujuan</span></div></div><div class="result-details"><div class="result-status">✓ BERHASIL MENCAPAI TUJUAN</div><div class="result-metrics"><div><small>EPISODE</small><b>3.000</b></div><div><small>JUMLAH LANGKAH</small><b>7</b></div><div><small>STATUS</small><b>Berhasil</b></div></div><div class="path-box"><small>JALUR HASIL PROGRAM</small><p>(0,0) → (1,0) → (2,0) → (2,1) → (2,2) → (3,2) → (3,3) → (3,4)</p></div><div class="terminal-output"><span>OUTPUT TERMINAL PYTHON</span><pre>Jalur yang dipelajari robot:
+[(0, 0), (1, 0), (2, 0), (2, 1),
+ (2, 2), (3, 2), (3, 3), (3, 4)]
+
+Berhasil mencapai tujuan: True</pre></div><p class="analysis-note">Robot berhasil mencapai tujuan dalam 7 langkah tanpa melewati rintangan. Jalur ini diperoleh setelah pembelajaran 3.000 episode.</p></div></div>
+  <div class="slide-foot">08 — HASIL & ANALISIS PROGRAM</div>
+</section>
+<section class="slide closing" id="slide-9">
+  <div class="closing-sticker">✦</div><span class="eyebrow">08 — KESIMPULAN</span><h2>Pembelajaran terjadi<br>selangkah demi selangkah.</h2><div class="closing-sarsa">S · A · R · S′ · A′</div><p>SARSA membantu agen belajar mengambil keputusan melalui interaksi dengan lingkungan. Dengan menerima reward dan memperbarui nilai Q berdasarkan tindakan berikutnya yang benar-benar dipilih, robot dapat mempelajari jalur menuju tujuan secara bertahap.</p><div class="thanks">TERIMA KASIH! <span>♥</span></div><div class="slide-foot">09 — KESIMPULAN</div>
+</section>
 </main>
-<div class="deck-controls"><button id="prevBtn" aria-label="Slide sebelumnya">←</button><div class="dots" id="slideDots"></div><span id="slideCounter">1 / 8</span><button id="nextBtn" aria-label="Slide berikutnya">→</button></div><div class="keyboard-hint">Gunakan tombol ← → untuk berpindah slide</div><script src="script.js?v=20261204-10"></script></body></html>
+<div class="deck-controls"><button id="prevBtn" aria-label="Slide sebelumnya">←</button><div class="dots" id="slideDots"></div><span id="slideCounter">1 / 9</span><button id="nextBtn" aria-label="Slide berikutnya">→</button></div><div class="keyboard-hint">Gunakan tombol ← → untuk berpindah slide</div>
+<script src="script.js?v=20261206"></script>
+</body></html>
