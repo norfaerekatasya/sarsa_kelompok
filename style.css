@@ -503,3 +503,55 @@
     zoom:.70;
   }
 }
+
+
+/* Pembaruan slide implementasi dan hasil program SARSA */
+.code-implementation{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;width:min(1250px,100%);margin:0 auto;align-items:stretch}
+.code-window,.code-notes,.result-card,.result-details{background:#fff;border:var(--line);border-radius:17px;box-shadow:var(--shadow);overflow:hidden}
+.code-window pre{margin:0;background:#202431;color:#e5e8f0;padding:18px 21px;font:clamp(.75rem,.95vw,.92rem)/1.65 Consolas,monospace;white-space:pre;overflow-x:auto}
+.code-notes{padding:18px;display:flex;flex-direction:column;gap:11px;background:#fffdf9}
+.code-note{display:flex;flex-direction:column;gap:3px;padding:9px 12px;background:#f5f0f7;border-radius:10px}
+.code-note b{font-size:.9rem}.code-note span{font-size:.82rem;color:var(--muted)}
+.download-code{display:block;text-align:center;text-decoration:none;color:var(--ink);background:var(--mint);border:2px solid var(--ink);border-radius:10px;padding:11px 13px;font-weight:1000;box-shadow:2px 3px 0 var(--ink);margin-top:auto}
+.run-instruction{font-size:.78rem;line-height:1.45;color:var(--muted);margin:0}
+.run-instruction code{background:#eee8f0;padding:2px 5px;border-radius:4px;color:#5e3f63}
+.result-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;width:min(1250px,100%);margin:0 auto;align-items:center}
+.result-card{padding:18px;background:#f0eafb}
+.result-title,.terminal-output>span{font-size:.82rem;font-weight:1000;letter-spacing:1.1px;display:block;margin-bottom:13px}
+.result-grid{max-width:470px}
+.world-grid .path-cell{background:#bce8c8!important;outline:2px solid #79bd8c;outline-offset:-3px}
+.result-grid .s-cell.path-cell{background:#9bd7ae!important}
+.result-grid .g-cell.path-cell{background:#f5c96b!important}
+.result-card .legend{font-size:.75rem;gap:10px}
+.result-details{padding:17px 19px;display:flex;flex-direction:column;gap:11px;background:#fffdf9}
+.result-status{background:#d9f1df;border:1.5px solid #528b61;color:#28633b;border-radius:9px;padding:8px 11px;font-size:.78rem;font-weight:1000;letter-spacing:.5px}
+.result-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.result-metrics div{background:#ffe8f2;border:1.5px solid var(--ink);border-radius:10px;padding:9px}
+.result-metrics small,.result-metrics b{display:block}
+.result-metrics small{font-size:.63rem;font-weight:1000;letter-spacing:.5px}
+.result-metrics b{font-size:1rem;margin-top:4px}
+.path-box{background:#f0eafb;border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px}
+.path-box small{font-size:.68rem;font-weight:1000;letter-spacing:.7px}
+.path-box p{font-size:.83rem;line-height:1.5;font-weight:900;margin:5px 0 0;overflow-wrap:anywhere}
+.terminal-output{background:#202431;color:#e5e8f0;border-radius:10px;padding:11px 13px}
+.terminal-output>span{font-size:.67rem;color:#bfc6d6;margin-bottom:6px}
+.terminal-output pre{margin:0;white-space:pre-wrap;font:clamp(.68rem,.8vw,.8rem)/1.5 Consolas,monospace}
+.analysis-note{font-size:.78rem;line-height:1.45;color:var(--muted);margin:0}
+@media(max-width:900px){
+  .code-implementation,.result-layout{grid-template-columns:1fr;gap:12px}
+  .code-window pre{font-size:.72rem;padding:13px}
+  .code-notes{padding:12px}
+  .result-card{padding:12px}
+  .result-details{padding:12px}
+}
+@media(max-height:760px) and (min-width:901px){
+  .slide{padding-top:1.5vh;padding-bottom:5vh}
+  .slide-head{margin-bottom:1vh}
+  .slide h2{font-size:clamp(2rem,3.5vw,3.2rem);margin:5px 0}
+  .slide-head p{font-size:.95rem}
+  .code-window pre{font-size:.72rem;line-height:1.45;padding:12px 16px}
+  .code-notes{padding:12px;gap:7px}
+  .code-note{padding:6px 9px}
+  .result-layout{gap:14px}
+  .result-details{padding:12px;gap:7px}
+}
