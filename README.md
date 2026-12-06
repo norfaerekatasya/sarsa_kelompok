@@ -23,7 +23,7 @@ Materi pembelajaran algoritma **SARSA (State–Action–Reward–State–Action)
 
 ## Menjalankan program Python
 
-Pastikan Python sudah terpasang. Buka terminal pada folder repository, kemudian jalankan:
+Pada slide implementasi, tombol **Jalankan program Python di slide ini** mengeksekusi file `sarsa_grid_world.py` langsung di browser menggunakan Pyodide (memerlukan koneksi internet saat memuat runtime). Alternatifnya, program dapat dijalankan secara lokal. Pastikan Python sudah terpasang, buka terminal pada folder repository, kemudian jalankan:
 
 ```bash
 python sarsa_grid_world.py
