@@ -176,10 +176,10 @@
       const sourceCode = await response.text();
       pyodideInstance.globals.set("source_code", sourceCode);
       const result = await pyodideInstance.runPythonAsync(
-        "import io, contextlib\\n" +
-        "_buffer = io.StringIO()\\n" +
-        "with contextlib.redirect_stdout(_buffer):\\n" +
-        "    exec(source_code, {})\\n" +
+        "import io, contextlib\n" +
+        "_buffer = io.StringIO()\n" +
+        "with contextlib.redirect_stdout(_buffer):\n" +
+        "    exec(source_code, {})\n" +
         "_buffer.getvalue()"
       );
       pythonOutput.textContent = String(result);
